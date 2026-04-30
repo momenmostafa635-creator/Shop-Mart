@@ -4,7 +4,8 @@ import { cookies } from "next/headers";
 
 
 export async function getUserToken(){
-    const decodedToken = (await cookies()).get("next-auth.session-token")?.value
+    const myCookies = await cookies();
+    const decodedToken =  myCookies.get("next-auth.session-token")?.value || myCookies.get("__Secure-next-auth.session-token")?.value
     const token = await decode({token: decodedToken , secret: process.env.AUTH_SECRET!})
     console.log( token?.token);
     return token?.token as string
